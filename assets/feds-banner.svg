@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="520" viewBox="0 0 1600 520" role="img" aria-labelledby="title desc">
+  <title id="title">FEDS — File Encryption and Decryption System</title>
+  <desc id="desc">A dark navy cybersecurity banner with a glowing shield and connected digital circuit lines.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#071426"/>
+      <stop offset="0.55" stop-color="#101b3c"/>
+      <stop offset="1" stop-color="#24134a"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#28d7ff"/>
+      <stop offset="0.55" stop-color="#6475ff"/>
+      <stop offset="1" stop-color="#c45cff"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop offset="0" stop-color="#3f7bff" stop-opacity=".38"/>
+      <stop offset="1" stop-color="#3f7bff" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+    <pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse">
+      <path d="M44 0H0V44" fill="none" stroke="#8ba8ff" stroke-opacity=".09" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1600" height="520" rx="28" fill="url(#bg)"/>
+  <rect width="1600" height="520" rx="28" fill="url(#grid)"/>
+  <circle cx="1240" cy="250" r="300" fill="url(#glow)"/>
+  <circle cx="1240" cy="250" r="170" fill="#5b64ff" opacity=".12" filter="url(#soft)"/>
+  <g fill="none" stroke="url(#accent)" stroke-width="3" opacity=".65">
+    <path d="M900 100h110l55 55h105"/>
+    <path d="M960 420h130l55-55h115"/>
+    <path d="M1320 120h110v75h110"/>
+    <path d="M1320 400h90v-70h130"/>
+    <path d="M1050 260h-120l-45-45h-80"/>
+  </g>
+  <g fill="#8eeaff">
+    <circle cx="1170" cy="155" r="6"/><circle cx="1265" cy="365" r="6"/>
+    <circle cx="1540" cy="195" r="6"/><circle cx="1540" cy="330" r="6"/>
+    <circle cx="805" cy="215" r="6"/>
+  </g>
+  <g transform="translate(1120 105)">
+    <path d="M125 0 235 42v105c0 91-62 150-110 177C77 297 15 238 15 147V42Z" fill="#0b1835" stroke="url(#accent)" stroke-width="8"/>
+    <path d="M125 28 207 59v87c0 66-42 112-82 139-40-27-82-73-82-139V59Z" fill="#111f46" stroke="#74dfff" stroke-opacity=".7" stroke-width="2"/>
+    <rect x="89" y="123" width="72" height="60" rx="12" fill="url(#accent)"/>
+    <path d="M104 123v-18a21 21 0 0 1 42 0v18" fill="none" stroke="#9cecff" stroke-width="10" stroke-linecap="round"/>
+    <circle cx="125" cy="151" r="7" fill="#09152d"/>
+    <path d="M125 157v12" stroke="#09152d" stroke-width="6" stroke-linecap="round"/>
+  </g>
+  <g font-family="Inter,Segoe UI,Arial,sans-serif">
+    <text x="110" y="205" fill="#f4f8ff" font-size="104" font-weight="800" letter-spacing="10">FEDS</text>
+    <rect x="112" y="235" width="110" height="7" rx="3.5" fill="url(#accent)"/>
+    <text x="110" y="295" fill="#b8c9f5" font-size="31" font-weight="600">FILE ENCRYPTION &amp; DECRYPTION SYSTEM</text>
+    <text x="112" y="355" fill="#7edfff" font-size="22" letter-spacing="3">SECURE • AUTHENTICATED • CONTROLLED</text>
+    <text x="112" y="425" fill="#8b9bc5" font-size="18" letter-spacing="2">PYTHON  /  FLASK  /  AES-256-GCM</text>
+  </g>
+  <path d="M60 28h1480a32 32 0 0 1 32 32v400a32 32 0 0 1-32 32H60a32 32 0 0 1-32-32V60a32 32 0 0 1 32-32Z" fill="none" stroke="#9bbaff" stroke-opacity=".2" stroke-width="2"/>
+</svg>
