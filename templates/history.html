@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+
+{% block title %}Activity History{% endblock %}
+
+{% block content %}
+
+<h1>Activity History</h1>
+
+<p>Latest operation records — UTC timestamps</p>
+
+<div class="table-responsive">
+
+    <table class="table">
+
+        <thead>
+            <tr>
+                <th>Timestamp (UTC)</th>
+                <th>Operation</th>
+                <th>Filename</th>
+                <th>Input bytes</th>
+                <th>Status</th>
+                <th>Source</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+        {% for row in records %}
+
+            <tr>
+                <td>{{ row.created_at }}</td>
+                <td>{{ row.operation }}</td>
+                <td>{{ row.filename }}</td>
+                <td>{{ row.file_size }}</td>
+                <td>{{ row.status }}</td>
+
+                <td>
+                    {{ 'DEMO' if row.is_demo else 'REAL' }}
+                </td>
+            </tr>
+
+        {% else %}
+
+            <tr>
+                <td colspan="6">
+                    No activity records available.
+                </td>
+            </tr>
+
+        {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+{% endblock %}

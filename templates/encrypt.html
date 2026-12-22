@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="encrypt-container">
+
+    <h2>FEDS SECURITY</h2>
+
+    <form method="POST"
+          action="{{ url_for('encrypt_page') }}"
+          enctype="multipart/form-data">
+
+        <!-- CSRF Protection -->
+        <input type="hidden"
+               name="csrf_token"
+               value="{{ csrf_token }}">
+
+        <!-- Original File -->
+        <div class="form-group">
+            <label for="file">
+                Select Original File
+            </label>
+
+            <input type="file"
+                   id="file"
+                   name="file"
+                   required>
+        </div>
+
+        <!-- Encryption Password -->
+        <div class="form-group">
+            <label for="password">
+                Enter Encryption Password
+            </label>
+
+            <input type="password"
+                   id="password"
+                   name="password"
+                   placeholder="Create encryption password"
+                   autocomplete="new-password"
+                   required>
+        </div>
+
+        <!-- Confirm Password -->
+        <div class="form-group">
+            <label for="confirm_password">
+                Confirm Encryption Password
+            </label>
+
+            <input type="password"
+                   id="confirm_password"
+                   name="confirm_password"
+                   placeholder="Re-enter encryption password"
+                   autocomplete="new-password"
+                   required>
+        </div>
+        <!-- Error Message -->
+         {% if erroe %}
+         <div class="form-error"role="alert">
+          {{error}}
+        </div>
+        {% endif %}
+        <!-- Encrypt Button -->
+        <button type="submit" id="encryptBtn">
+            <i class="fas fa-lock"></i>
+            Encrypt & Download
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

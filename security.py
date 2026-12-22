@@ -62,11 +62,12 @@ class SlidingWindowLimiter:
 
 def origin_allowed(origin, sec_fetch_site, expected_origin):
 
-    # Reject cross-site requests
     if sec_fetch_site == "cross-site":
         return False
 
-    # Validate Origin header
+    if origin == "null":
+        return sec_fetch_site == "same-origin"
+
     if origin:
         try:
             supplied = urlsplit(origin)
@@ -83,8 +84,6 @@ def origin_allowed(origin, sec_fetch_site, expected_origin):
         except ValueError:
             return False
 
-    # Origin header missing:
-    # allow only same-origin or absent Fetch Metadata.
     return sec_fetch_site in (
         None,
         "",
@@ -102,7 +101,6 @@ def ensure_private_storage(storage_root, static_folder):
     root = Path(storage_root).expanduser().resolve()
     static = Path(static_folder).expanduser().resolve()
 
-    # Reject storage paths that overlap the public static folder
     if (
         root == static
         or root in static.parents
@@ -112,14 +110,44 @@ def ensure_private_storage(storage_root, static_folder):
             "Private storage must be separate from the static folder."
         )
 
-    # Create private storage directory
     root.mkdir(
         parents=True,
         exist_ok=True,
         mode=0o700
     )
 
-    # Restrict permissions on Linux
     root.chmod(0o700)
 
     return root
+
+
+# --------------------------------------------------
+# Security Headers
+# --------------------------------------------------
+
+def apply_security_headers(response):
+
+    response.headers["X-Content-Type-Options"] = "nosniff"
+
+    response.headers["X-Frame-Options"] = "DENY"
+
+    response.headers["Referrer-Policy"] = (
+        "strict-origin-when-cross-origin"
+    )
+
+    response.headers["Permissions-Policy"] = (
+        "camera=(), microphone=(), geolocation=()"
+    )
+
+    response.headers["Content-Security-Policy"] = (
+        "default-src 'self'; "
+        "script-src 'self'; "
+        "style-src 'self'; "
+        "img-src 'self' data:; "
+        "object-src 'none'; "
+        "base-uri 'none'; "
+        "form-action 'self'; "
+        "frame-ancestors 'none'"
+    )
+
+    return response

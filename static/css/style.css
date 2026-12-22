@@ -1,0 +1,798 @@
+/* =========================================
+   FEDS - DASHBOARD LAYOUT
+   YouTube Mini Sidebar Style
+========================================= */
+
+
+/* GLOBAL RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f8f9fa;
+    color: #202124;
+}
+
+
+/* =========================================
+   TOP NAVBAR
+========================================= */
+
+.top-navbar {
+    height: 64px;
+    width: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1100;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 24px;
+    background: #ffffff;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.navbar-left {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.menu-toggle {
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+
+    font-size: 23px;
+    cursor: pointer;
+}
+
+.menu-toggle:hover {
+    background: #eeeeee;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    text-decoration: none;
+    color: #202124;
+}
+
+.brand-icon {
+    font-size: 25px;
+}
+
+.brand-name {
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.navbar-center {
+    flex: 1;
+    text-align: center;
+}
+
+.system-name {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.navbar-right {
+    display: flex;
+    align-items: center;
+}
+
+.user-icon {
+    font-size: 23px;
+}
+
+
+/* =========================================
+   SIDEBAR
+========================================= */
+
+.sidebar {
+    position: fixed;
+    top: 64px;
+    left: 0;
+    bottom: 0;
+
+    width: 250px;
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    background: #ffffff;
+    border-right: 1px solid #e5e7eb;
+
+    z-index: 1000;
+
+    transition: width 0.25s ease;
+}
+
+.sidebar-section {
+    padding: 18px 12px 8px;
+}
+
+.sidebar-heading {
+    padding: 8px 12px;
+    margin-bottom: 8px;
+
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #777777;
+
+    white-space: nowrap;
+}
+
+
+/* SIDEBAR MENU ITEMS */
+
+.menu-item {
+    height: 46px;
+    padding: 0 14px;
+    margin-bottom: 5px;
+
+    display: flex;
+    align-items: center;
+    gap: 18px;
+
+    border-radius: 10px;
+
+    text-decoration: none;
+    color: #333333;
+
+    font-size: 14px;
+    font-weight: 500;
+
+    white-space: nowrap;
+    overflow: hidden;
+
+    transition: background 0.2s ease;
+}
+
+.menu-item:hover {
+    background: #eeeeee;
+}
+
+.menu-item.active {
+    background: #e8f0fe;
+    color: #1967d2;
+    font-weight: 700;
+}
+
+.menu-icon {
+    width: 25px;
+    min-width: 25px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 19px;
+}
+
+.menu-label {
+    white-space: nowrap;
+}
+
+
+/* SIDEBAR FOOTER */
+
+.sidebar-footer {
+    padding: 20px 15px;
+    margin-top: 15px;
+    border-top: 1px solid #eeeeee;
+}
+
+.sidebar-project {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.footer-logo {
+    font-size: 25px;
+}
+
+.footer-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    white-space: nowrap;
+}
+
+.footer-info strong {
+    font-size: 14px;
+}
+
+.footer-info small {
+    font-size: 11px;
+    color: #777777;
+}
+
+
+/* =========================================
+   MAIN DASHBOARD AREA
+========================================= */
+
+.main-area {
+    margin-left: 250px;
+    margin-top: 64px;
+
+    width: calc(100% - 250px);
+    min-height: calc(100vh - 64px);
+
+    padding: 30px;
+
+    transition:
+        margin-left 0.25s ease,
+        width 0.25s ease;
+}
+
+.dashboard-container {
+    width: 100%;
+    max-width: 1500px;
+    margin: 0 auto;
+}
+
+
+/* =========================================
+   PAGE HEADER
+========================================= */
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-bottom: 25px;
+}
+
+.page-subtitle {
+    margin-bottom: 8px;
+    color: #777777;
+
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.page-header h1 {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.page-description {
+    font-size: 14px;
+    color: #777777;
+}
+
+
+/* =========================================
+   WELCOME CARD
+========================================= */
+
+.welcome-card {
+    width: 100%;
+    padding: 30px;
+    margin-bottom: 25px;
+
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+}
+
+.welcome-label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #777777;
+
+    margin-bottom: 12px;
+}
+
+.welcome-content h2 {
+    font-size: 24px;
+    margin-bottom: 12px;
+}
+
+.welcome-content p {
+    color: #666666;
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+.welcome-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    margin-top: 22px;
+}
+
+.dashboard-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 12px 20px;
+    border-radius: 8px;
+
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.primary-btn {
+    background: #202124;
+    color: #ffffff;
+}
+
+.secondary-btn {
+    background: #eeeeee;
+    color: #202124;
+}
+
+
+/* =========================================
+   SECURITY STATUS
+========================================= */
+
+.security-card {
+    padding: 22px;
+    margin-bottom: 30px;
+
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.section-heading h2 {
+    font-size: 18px;
+    margin-bottom: 7px;
+}
+
+.section-heading p {
+    color: #777777;
+    font-size: 13px;
+}
+
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 8px 12px;
+    border-radius: 20px;
+
+    background: #e8f5e9;
+    color: #26743a;
+
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #2e9d50;
+}
+
+
+/* =========================================
+   STATISTICS
+========================================= */
+
+.statistics-section {
+    margin-bottom: 30px;
+}
+
+.section-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-bottom: 18px;
+}
+
+.section-title h2 {
+    font-size: 20px;
+}
+
+.section-title p {
+    margin-top: 6px;
+    color: #777777;
+    font-size: 13px;
+}
+
+.statistics-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.stat-card {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+
+    min-width: 0;
+    padding: 22px;
+
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+}
+
+.stat-icon {
+    font-size: 30px;
+}
+
+.stat-info h3 {
+    font-size: 16px;
+    margin-bottom: 7px;
+}
+
+.stat-info p {
+    color: #777777;
+    font-size: 12px;
+    margin-bottom: 10px;
+}
+
+.stat-info a {
+    color: #1967d2;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+
+/* =========================================
+   RECENT ACTIVITY
+========================================= */
+
+.activity-section {
+    padding: 22px;
+
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+}
+
+.view-all {
+    color: #1967d2;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.activity-empty {
+    text-align: center;
+    padding: 40px 15px;
+}
+
+.empty-icon {
+    font-size: 38px;
+    margin-bottom: 12px;
+}
+
+.activity-empty h3 {
+    font-size: 17px;
+    margin-bottom: 8px;
+}
+
+.activity-empty p {
+    color: #777777;
+    font-size: 13px;
+}
+
+
+/* =========================================
+   MINI SIDEBAR MODE
+========================================= */
+/* =====================================
+   SIDEBAR TOGGLE - DESKTOP
+===================================== */
+
+.sidebar {
+    width: 250px;
+    transition: width 0.25s ease,
+                transform 0.25s ease;
+}
+
+.main-area {
+    margin-left: 250px;
+    width: calc(100% - 250px);
+
+    transition: margin-left 0.25s ease,
+                width 0.25s ease;
+}
+
+/* MINI SIDEBAR */
+
+body.sidebar-collapsed .sidebar {
+    width: 76px;
+}
+
+body.sidebar-collapsed .main-area {
+    margin-left: 76px;
+    width: calc(100% - 76px);
+}
+
+body.sidebar-collapsed .sidebar-heading {
+    display: none;
+}
+
+body.sidebar-collapsed .menu-label {
+    display: none;
+}
+
+body.sidebar-collapsed .menu-item {
+    justify-content: center;
+    padding-left: 0;
+    padding-right: 0;
+    gap: 0;
+}
+
+body.sidebar-collapsed .sidebar-footer {
+    display: none;
+}
+
+
+/* =====================================
+   MOBILE SIDEBAR OVERLAY
+===================================== */
+
+.sidebar-overlay {
+    display: none;
+}
+
+@media (max-width: 768px) {
+
+    body {
+        overflow-x: hidden;
+    }
+
+    .sidebar {
+        position: fixed;
+        top: 64px;
+        left: 0;
+        bottom: 0;
+
+        width: 250px;
+        height: calc(100vh - 64px);
+
+        transform: translateX(-100%);
+        z-index: 1000;
+
+        transition: transform 0.25s ease;
+    }
+
+    body.mobile-sidebar-open .sidebar {
+        width: 250px;
+        transform: translateX(0);
+    }
+
+    /* Overlay behind sidebar */
+
+    body.mobile-sidebar-open .sidebar-overlay {
+        display: block;
+
+        position: fixed;
+        top: 64px;
+        left: 0;
+        right: 0;
+        bottom: 0;
+
+        background: rgba(0, 0, 0, 0.35);
+        z-index: 900;
+    }
+
+    /* Main content full width */
+
+    .main-area,
+    body.sidebar-collapsed .main-area {
+        margin-left: 0;
+        width: 100%;
+        max-width: 100%;
+        padding: 20px 15px;
+    }
+
+    .navbar-center {
+        display: none;
+    }
+
+    .statistics-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome-actions {
+        flex-direction: column;
+    }
+
+    .dashboard-btn {
+        width: 100%;
+    }
+
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 768px) {
+
+    .navbar-center {
+        display: none;
+    }
+
+    .sidebar {
+        width: 250px;
+        transform: translateX(-100%);
+    }
+
+    body:not(.sidebar-collapsed) .sidebar {
+        transform: translateX(0);
+    }
+
+    body.sidebar-collapsed .sidebar {
+        width: 250px;
+        transform: translateX(-100%);
+    }
+
+    .main-area,
+    body.sidebar-collapsed .main-area {
+        margin-left: 0;
+        width: 100%;
+        padding: 20px 15px;
+    }
+
+    .statistics-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .page-header h1 {
+        font-size: 23px;
+    }
+
+    .welcome-card {
+        padding: 22px;
+    }
+
+    .welcome-actions {
+        flex-direction: column;
+    }
+
+    .dashboard-btn {
+        width: 100%;
+    }
+
+}
+/* =================================
+   ENCRYPTION PAGE CENTER ALIGNMENT
+================================= */
+
+.encrypt-container {
+    width: 100%;
+    max-width: 650px;
+    margin: 40px auto;
+    padding: 30px;
+    box-sizing: border-box;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.encrypt-container h2 {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.encrypt-container form {
+    width: 100%;
+}
+
+.encrypt-container .form-group {
+    margin-bottom: 20px;
+}
+
+.encrypt-container label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.encrypt-container input[type="file"],
+.encrypt-container input[type="password"] {
+    width: 100%;
+    padding: 11px;
+    box-sizing: border-box;
+}
+
+.encrypt-container button {
+    width: 100%;
+    padding: 13px;
+    cursor: pointer;
+}
+
+.encrypt-container .form-error {
+    margin-bottom: 15px;
+    color: #b42318;
+}
+
+@media (max-width: 768px) {
+    .encrypt-container {
+        max-width: 100%;
+        margin: 20px auto;
+        padding: 20px 15px;
+    }
+}
+/* DECRYPT PAGE CENTER ALIGNMENT */
+
+.decrypt-container {
+    width: 100%;
+    max-width: 600px;
+    margin: 40px auto;
+    padding: 30px;
+    box-sizing: border-box;
+}
+
+.decrypt-container h2 {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.decrypt-container form {
+    width: 100%;
+}
+
+.decrypt-container .form-group {
+    margin-bottom: 20px;
+}
+
+.decrypt-container label {
+    display: block;
+    margin-bottom: 8px;
+}
+
+.decrypt-container input[type="file"],
+.decrypt-container input[type="password"] {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.decrypt-container button {
+    display: block;
+    margin: 20px auto 0;
+}
+
+@media (max-width: 768px) {
+    .decrypt-container {
+        max-width: 100%;
+        padding: 20px 15px;
+        margin: 20px auto;
+    }
+}

@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="decrypt-container">
+
+    <h2>FEDS SECURITY</h2>
+
+    <form method="POST"
+          action="{{ url_for('decrypt_page') }}"
+          enctype="multipart/form-data">
+
+        <!-- CSRF Protection -->
+        <input type="hidden"
+               name="csrf_token"
+               value="{{ csrf_token }}">
+
+        <!-- Encrypted File -->
+        <div class="form-group">
+            <label for="file">Select Encrypted File</label>
+
+            <input type="file"
+                   id="file"
+                   name="file"
+                   accept=".enc"
+                   required>
+        </div>
+
+        <!-- Decryption Password -->
+        <div class="form-group">
+            <label for="password">Enter Decryption Password</label>
+
+            <input type="password"
+                   id="password"
+                   name="password"
+                   placeholder="Enter your decryption password"
+                   autocomplete="current-password"
+                   required>
+        </div>
+
+        <!-- Decrypt and Download -->
+        <button type="submit" id="decryptBtn">
+            Decrypt &amp; Download
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

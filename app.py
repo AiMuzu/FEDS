@@ -26,6 +26,7 @@ from security import (
     SlidingWindowLimiter,
     origin_allowed,
     ensure_private_storage,
+    apply_security_headers,
 )
 
 from sqlalchemy.engine import URL
@@ -39,12 +40,6 @@ from database.service import (
     operation_statistics,
 )
 
-from security import (
-    SlidingWindowLimiter,
-    origin_allowed,
-)
-
-
 def create_app(test_config=None):
 
     app = Flask(__name__)
@@ -54,6 +49,9 @@ def create_app(test_config=None):
     # --------------------------------------------------
 
     app.config.from_object(Config)
+    app.config['SECRET_KEY']=(
+        app.config.get('SECRET_KEY')or token_hex(32)
+    )
 
     app.config.update(
         SECRET_KEY=token_hex(32),
@@ -266,7 +264,13 @@ def create_app(test_config=None):
         # --------------------------------------------------
         # Origin validation
         # --------------------------------------------------
-
+        app.logger.warning(
+            "ORIGIN DEBUG: origin=%r, sec_fetch_site=%r, expected=%r",
+            request.headers.get('Origin'),
+            request.headers.get('Sec-Fetch-Site'),
+            request.host_url.rstrip('/')
+        )
+        
         if not origin_allowed(
             request.headers.get('Origin'),
             request.headers.get('Sec-Fetch-Site'),
@@ -303,6 +307,13 @@ def create_app(test_config=None):
 
         files = request.files.getlist('file')
         passwords = request.form.getlist('password')
+
+        app.logger.warning(
+            "DEBUG: files=%s, password=%s, csrf_count=%s",
+            len(files),
+            len(passwords),
+            len(request.form.getlist('csrf_token'))
+        )
 
         if len(files) != 1 or len(passwords) != 1:
 
@@ -565,7 +576,18 @@ def create_app(test_config=None):
         return render_template(
             'history.html',
             records=recent_operations()
-        )
+        ) 
+    
+    # --------------------------------------------------
+    # Active Security
+    # --------------------------------------------------
+
+    @app.get('/active-security')
+    def active_security():
+
+      return render_template(
+        'security.html'
+    )
 
     # --------------------------------------------------
     # Health check
@@ -580,9 +602,22 @@ def create_app(test_config=None):
         )
 
     # --------------------------------------------------
-    # Request too large handler
+    # Bad Request Hendler
     # --------------------------------------------------
 
+    @app.errorhandler(400)
+    def bad_request(error):
+
+        app.logger.warning(
+        "Bad request: path=%s,reason=%s",
+        request.path,
+        error.description
+        )
+
+        return jsonify(
+            error="invalid request. Check the submitted form data"
+        ),400
+    
     @app.errorhandler(413)
     def request_too_large(error):
 
@@ -616,13 +651,16 @@ def create_app(test_config=None):
     # --------------------------------------------------
 
     @app.after_request
-    def security_headers(response):
+    def add_security_headers(response):
+
+        #Apply existing security headers first
+        response=apply_security_headers(response)
 
         if request.path in ('/encrypt', '/decrypt'):
-            form_action = "'self'"
-
+           form_action = "'self'"
         else:
             form_action = "'none'"
+        
 
         response.headers['Content-Security-Policy'] = (
             "default-src 'self'; "
@@ -633,7 +671,7 @@ def create_app(test_config=None):
             "base-uri 'none'; "
             "frame-ancestors 'none'; "
             f"form-action {form_action}; "
-            "connect-src 'none'"
+            "connect-src 'self'"
         )
 
         response.headers['X-Content-Type-Options'] = 'nosniff'
@@ -650,11 +688,10 @@ def create_app(test_config=None):
 
         response.headers['Cross-Origin-Resource-Policy'] = (
         'same-origin'
-    )
-
+        )
         response.headers['Cross-Origin-Opener-Policy'] = (
         'same-origin'
-    )
+        )
         response.headers['Cache-Control'] = 'no-store'
 
         return response

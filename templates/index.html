@@ -1,0 +1,153 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard | FEDS{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-container">
+
+    <!-- PAGE HEADER -->
+    <div class="page-header">
+
+        <div>
+            <p class="page-subtitle">SECURITY WORKSPACE</p>
+            <h1>Security Dashboard</h1>
+
+            <p class="page-description">
+                Welcome to FEDS File Encryption and Decryption System.
+            </p>
+        </div>
+
+    </div>
+
+
+    <!-- WELCOME SECTION -->
+    <section class="welcome-card">
+
+        <div class="welcome-content">
+
+            <p class="welcome-label">WELCOME BACK</p>
+
+            <h2>Welcome to FEDS</h2>
+
+            <p>
+                Manage your files securely with our encryption
+                and decryption workspace. Protect your important
+                data using secure file processing.
+            </p>
+
+            <div class="welcome-actions">
+
+                <a href="/encrypt" class="dashboard-btn primary-btn">
+                    🔒 Encrypt a File
+                </a>
+
+                <a href="/decrypt" class="dashboard-btn secondary-btn">
+                    🔓 Decrypt a File
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- SECURITY STATUS -->
+    <section class="security-card">
+
+        <div class="section-heading">
+            <div>
+                <h2>File Protection</h2>
+                <p>Secure File Processing Workspace</p>
+            </div>
+
+            <span class="status-badge">
+                <span class="status-dot"></span>
+                APPLICATION RUNNING
+            </span>
+        </div>
+
+    </section>
+
+
+    <!-- STATISTICS -->
+    <section class="statistics-section">
+
+        <div class="section-title">
+            <h2>Security Statistics</h2>
+            <p>Overview of your file security workspace</p>
+        </div>
+
+        <div class="statistics-grid">
+
+            <div class="stat-card">
+                <div class="stat-icon">🔒</div>
+                <div class="stat-info">
+                    <h3>Encryption</h3>
+                    <p>File encryption workspace</p>
+                    <a href="/encrypt">Open Encryption →</a>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">🔓</div>
+                <div class="stat-info">
+                    <h3>Decryption</h3>
+                    <p>File decryption workspace</p>
+                    <a href="/decrypt">Open Decryption →</a>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">📋</div>
+                <div class="stat-info">
+                    <h3>Activity History</h3>
+                    <p>Review previous operations</p>
+                    <a href="/history">View History →</a>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">🛡️</div>
+                <div class="stat-info">
+                    <h3>Active Security</h3>
+                    <p>Security workspace status</p>
+                    <a href="/security">View Security →</a>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- RECENT ACTIVITY -->
+    <section class="activity-section">
+
+        <div class="section-title">
+            <h2>Recent Activity</h2>
+
+            <a href="/history" class="view-all">
+                View All →
+            </a>
+        </div>
+
+        <div class="activity-empty">
+
+            <div class="empty-icon">📂</div>
+
+            <h3>No Recent Activity</h3>
+
+            <p>
+                Your file encryption and decryption
+                activities will appear here.
+            </p>
+
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}

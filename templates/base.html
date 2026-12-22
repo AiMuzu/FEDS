@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}FEDS | File Security System{% endblock %}</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- TOP NAVBAR -->
+    <header class="top-navbar">
+
+        <div class="navbar-left">
+
+            <button type="button"
+                    class="menu-toggle"
+                    id="sidebarToggle"
+                    aria-label="Toggle sidebar"
+                    aria-expanded="true"
+                    aria-controls="sidebar">
+                    ☰
+            </button>
+
+            <a href="/" class="brand">
+                <span class="brand-icon">🛡️</span>
+                <span class="brand-name">FEDS</span>
+            </a>
+
+        </div>
+
+        <div class="navbar-center">
+            <span class="system-name">
+                File Security System
+            </span>
+        </div>
+
+        <div class="navbar-right">
+            <span class="user-icon">👤</span>
+        </div>
+
+    </header>
+
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <div class="sidebar-section">
+
+            <p class="sidebar-heading">MAIN MENU</p>
+
+            <a href="/"
+               class="menu-item {% if request.path == '/' %}active{% endif %}"
+               title="Dashboard">
+
+                <span class="menu-icon">▦</span>
+                <span class="menu-label">Dashboard</span>
+
+            </a>
+
+            <a href="/history"
+               class="menu-item {% if request.path == '/history' %}active{% endif %}"
+               title="Activity History">
+
+                <span class="menu-icon">◷</span>
+                <span class="menu-label">Activity History</span>
+
+            </a>
+
+        </div>
+
+
+        <div class="sidebar-section">
+
+            <p class="sidebar-heading">FILE SECURITY</p>
+
+            <a href="/encrypt"
+               class="menu-item {% if request.path == '/encrypt' %}active{% endif %}"
+               title="File Encryption">
+
+                <span class="menu-icon">🔒</span>
+                <span class="menu-label">File Encryption</span>
+
+            </a>
+
+            <a href="/decrypt"
+               class="menu-item {% if request.path == '/decrypt' %}active{% endif %}"
+               title="File Decryption">
+
+                <span class="menu-icon">🔓</span>
+                <span class="menu-label">File Decryption</span>
+
+            </a>
+
+        </div>
+
+
+        <div class="sidebar-section">
+
+            <p class="sidebar-heading">MONITORING</p>
+
+            <a href="/active-security"
+               class="menu-item{%if request.path == '/active-security'%}
+               active{%endif%}"
+               title="Active Security">
+
+                <span class="menu-icon">🛡️</span>
+                <span class="menu-label">Active Security</span>
+
+            </a>
+
+        </div>
+
+
+        <div class="sidebar-footer">
+
+            <div class="sidebar-project">
+                <span class="footer-logo">🛡️</span>
+
+                <div class="footer-info">
+                    <strong>FEDS</strong>
+                    <small>File Security System</small>
+                    <small>Version 1.0.0</small>
+                </div>
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-area">
+
+        {% block content %}
+        {% endblock %}
+
+    </main>
+
+
+    <!-- SIDEBAR JAVASCRIPT -->
+    <script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+    const toggleButton = document.getElementById("sidebarToggle");
+    const overlay = document.getElementById("sidebarOverlay");
+
+    if (!toggleButton) return;
+
+    const mobileView = window.matchMedia("(max-width: 768px)");
+
+    function updateButton() {
+        const isOpen = mobileView.matches
+            ? document.body.classList.contains("mobile-sidebar-open")
+            : !document.body.classList.contains("sidebar-collapsed");
+
+        toggleButton.setAttribute("aria-expanded", String(isOpen));
+    }
+
+    toggleButton.addEventListener("click", function () {
+
+        if (mobileView.matches) {
+            document.body.classList.toggle("mobile-sidebar-open");
+        } else {
+            document.body.classList.toggle("sidebar-collapsed");
+        }
+
+        updateButton();
+    });
+
+    if (overlay) {
+        overlay.addEventListener("click", function () {
+            document.body.classList.remove("mobile-sidebar-open");
+            updateButton();
+        });
+    }
+
+    mobileView.addEventListener("change", function () {
+        document.body.classList.remove("sidebar-collapsed");
+        document.body.classList.remove("mobile-sidebar-open");
+        updateButton();
+    });
+
+    updateButton();
+
+    });
+    </script>
+
+</body>
+</html>
